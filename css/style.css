@@ -447,8 +447,8 @@ body {
 /* 课前思考 / 课后思考 交互卡片 */
 .thinking-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .thinking-card {
@@ -1609,7 +1609,8 @@ body {
     padding: 20px 18px 48px;
   }
 
-  .experiment-grid {
+  .experiment-grid,
+  .thinking-grid {
     grid-template-columns: 1fr;
   }
 }
