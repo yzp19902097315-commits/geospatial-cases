@@ -66,13 +66,6 @@
     return "预览";
   }
 
-  function updateSidebarMeta() {
-    if (!state.catalog) return;
-    const mods = state.catalog.modules || [];
-    const expCount = mods.reduce((s, m) => s + (m.experiments || []).length, 0);
-    document.getElementById("metaSummary").textContent = `${mods.length} 个建模方法 · ${expCount} 个实验案例`;
-  }
-
   function updateActiveSidebarOnScroll() {
     const sections = Array.from(document.querySelectorAll(".module-section"));
     const navLinks = Array.from(document.querySelectorAll("#sidebarNav .nav-item"));
@@ -557,12 +550,7 @@
     document.title = state.catalog.siteTitle;
     document.getElementById("siteTitle").textContent = state.catalog.siteTitle;
     document.getElementById("siteSubtitle").textContent = state.catalog.siteSubtitle;
-    const isStatic = Boolean(window.STATIC_SITE_CONFIG && window.STATIC_SITE_CONFIG.staticMode);
-    document.getElementById("storageStatus").innerHTML = isStatic
-      ? `<span class="status-dot"></span>纯静态版 · 无需后端`
-      : `<span class="status-dot"></span>本地案例服务已就绪`;
 
-    updateSidebarMeta();
     renderSidebar();
     renderModules();
     bindScrollSpy();
