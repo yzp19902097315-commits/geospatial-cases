@@ -359,6 +359,14 @@
               <div class="module-title-block">
                 <h2>${escapeHtml(mod.name)}<span class="module-en">${escapeHtml(mod.enName)}</span></h2>
                 <p class="module-summary">${escapeHtml(mod.summary)}</p>
+                ${
+                  mod.externalDemo
+                    ? `<a class="module-demo-link" href="${escapeHtml(mod.externalDemo.url)}" target="_blank" rel="noopener noreferrer">
+                         <span>在线拓展演示：${escapeHtml(mod.externalDemo.label)}</span>
+                         <span aria-hidden="true">↗</span>
+                       </a>`
+                    : ""
+                }
               </div>
               <div class="module-section-tabs" data-mod-id="${escapeHtml(mod.id)}">
                 <button type="button" class="mod-tab-btn js-mod-tab ${activeTab === "all" ? "active" : ""}" data-tab="all">全部</button>

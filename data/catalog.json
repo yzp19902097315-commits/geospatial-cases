@@ -4,6 +4,109 @@
   "description": "汇集地理空间建模核心方法论的学习文献、标准规范、实验教程、源码脚本与真实空间数据集，支持在线预览、一键下载与实验案例点赞评价。",
   "modules": [
     {
+      "id": "math-foundation",
+      "name": "地理建模数学基础",
+      "enName": "Mathematical Foundations of Geospatial Modeling",
+      "icon": "network",
+      "summary": "涵盖图论与网络分析、最短路径算法、洛伦茨曲线、基尼系数及 P-中值设施选址等地理空间建模核心数学理论与实践。",
+      "literature": [
+        {
+          "title": "基于洛伦茨曲线和基尼系数的降雨时间分布特征分析（杨星明）",
+          "path": "地理空间建模----地理建模数学基础/实验教程/学习论文---基于洛伦茨曲线和基尼系数的降雨时间分布特征分析_杨星明.pdf",
+          "type": "pdf",
+          "size": "114.0 KB",
+          "tag": "统计特征"
+        },
+        {
+          "title": "基于 P-中值模型的保山烟草卷烟物流接驳点选址研究（尹许程）",
+          "path": "地理空间建模----地理建模数学基础/实验教程/学习论文--基于P-中值模型的保山烟草卷烟物流接驳点选址研究_尹许程.pdf",
+          "type": "pdf",
+          "size": "1.0 MB",
+          "tag": "选址优化"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-math-arcgis-network",
+          "title": "基于 ArcGIS 的空间网络分析实验",
+          "description": "利用 ArcGIS Network Analyst 开展道路网络数据集构建、最优路径规划、服务区划分与最近设施点查找实验。",
+          "tools": [
+            "ArcGIS"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "基于ArcGIS的网咯分析.doc",
+              "path": "地理空间建模----地理建模数学基础/实验--基于ArcGIS的网络分析/基于ArcGIS的网咯分析.doc",
+              "type": "docx",
+              "size": "2.2 MB",
+              "note": "实验指导书"
+            },
+            {
+              "name": "data.mxd",
+              "path": "地理空间建模----地理建模数学基础/实验--基于ArcGIS的网络分析/data.mxd",
+              "type": "data",
+              "size": "777.0 KB",
+              "note": "ArcMap 工程文件（配套 data 目录 211 个图层文件）"
+            }
+          ],
+          "steps": [
+            "在 ArcMap 中打开 data.mxd 并加载道路网络数据集",
+            "配置 Network Analyst 扩展模块与道路阻抗属性",
+            "完成最优路径规划、服务区划分与最近设施点求解"
+          ],
+          "labId": "sim-arcgis-network",
+          "labTitle": "ArcMap 10.8 模拟 — Network Analyst (data.mxd)"
+        },
+        {
+          "id": "exp-math-shortest-path",
+          "title": "最短路径分析 C++ 程序实现",
+          "description": "从底层数据结构出发，使用 C++ 编写图论最短路径求解程序，深入理解 Dijkstra 等经典网络优化算法原理。",
+          "tools": [
+            "C++",
+            "图论算法"
+          ],
+          "difficulty": "进阶",
+          "files": [
+            {
+              "name": "实验--最短路径分析C++程序实现.docx",
+              "path": "地理空间建模----地理建模数学基础/实验教程/实验--最短路径分析C++程序实现.docx",
+              "type": "docx",
+              "size": "137.4 KB",
+              "note": "实验指导与代码"
+            }
+          ],
+          "steps": [
+            "阅读实验指导书中的邻接矩阵与图论建模思路",
+            "编写并调试 C++ Dijkstra 最短路径核心求解程序",
+            "输入茶叶运输路网权重并验证最短路径与总耗费"
+          ],
+          "labId": "dijkstra",
+          "labTitle": "Dijkstra 空间路网最短路径与可达性实验"
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "如何将现实中的城市道路网抽象为图论中的「加权网络」？除了几何长度，还可以用哪些地理要素作为路段阻抗？",
+          "hint": "路段阻抗不仅可以是距离，还可以是通行时间、实时拥堵系数、坡度油耗、限速等级或单行道方向约束。"
+        },
+        {
+          "q": "在物流接驳点选址（P-中值模型）与降雨特征分析（基尼系数）中，数学模型如何把空间分布转化为定量决策？",
+          "hint": "通过目标函数（如总加权运输距离最小）或分布不均匀度量（洛伦茨曲线与基尼系数），将定性地理格局转化为可优化指标。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "在 ArcMap Network Analyst 模拟中，当主干道突发「施工封控（Barrier）」时，最优路径与服务区等时圈如何变化？这对城市应急选址有何启示？",
+          "hint": "关键路段中断会导致绕行阻抗激增、服务区范围显著收缩，说明应急设施布局需考虑路网冗余度与抗毁性。"
+        },
+        {
+          "q": "Dijkstra 算法要求边权重非负，在实际交通导航中如果遇到动态时变拥堵或转向延误，应如何扩展模型？",
+          "hint": "可引入时间依赖权重函数（Time-dependent Dijkstra）、A* 启发式搜索及路口转向阻抗表（Turn Feature Class）。"
+        }
+      ]
+    },
+    {
       "id": "ahp",
       "name": "层次分析法",
       "enName": "Analytic Hierarchy Process (AHP)",
@@ -308,110 +411,11 @@
           "q": "在 DBSCAN.m 实验中，当空间点分布「密度不均」（市中心极密、郊区较疏）时，全局固定 ε 会遇到什么局限？",
           "hint": "固定 ε 容易把郊区稀疏簇误判为噪声，或把市中心多个子簇合并为一个；文献中的 ASCDT、HDSC 等自适应算法正是为此提出。"
         }
-      ]
-    },
-    {
-      "id": "math-foundation",
-      "name": "地理建模数学基础",
-      "enName": "Mathematical Foundations of Geospatial Modeling",
-      "icon": "network",
-      "summary": "涵盖图论与网络分析、最短路径算法、洛伦茨曲线、基尼系数及 P-中值设施选址等地理空间建模核心数学理论与实践。",
-      "literature": [
-        {
-          "title": "基于洛伦茨曲线和基尼系数的降雨时间分布特征分析（杨星明）",
-          "path": "地理空间建模----地理建模数学基础/实验教程/学习论文---基于洛伦茨曲线和基尼系数的降雨时间分布特征分析_杨星明.pdf",
-          "type": "pdf",
-          "size": "114.0 KB",
-          "tag": "统计特征"
-        },
-        {
-          "title": "基于 P-中值模型的保山烟草卷烟物流接驳点选址研究（尹许程）",
-          "path": "地理空间建模----地理建模数学基础/实验教程/学习论文--基于P-中值模型的保山烟草卷烟物流接驳点选址研究_尹许程.pdf",
-          "type": "pdf",
-          "size": "1.0 MB",
-          "tag": "选址优化"
-        }
       ],
-      "experiments": [
-        {
-          "id": "exp-math-arcgis-network",
-          "title": "基于 ArcGIS 的空间网络分析实验",
-          "description": "利用 ArcGIS Network Analyst 开展道路网络数据集构建、最优路径规划、服务区划分与最近设施点查找实验。",
-          "tools": [
-            "ArcGIS"
-          ],
-          "difficulty": "中级",
-          "files": [
-            {
-              "name": "基于ArcGIS的网咯分析.doc",
-              "path": "地理空间建模----地理建模数学基础/实验--基于ArcGIS的网络分析/基于ArcGIS的网咯分析.doc",
-              "type": "docx",
-              "size": "2.2 MB",
-              "note": "实验指导书"
-            },
-            {
-              "name": "data.mxd",
-              "path": "地理空间建模----地理建模数学基础/实验--基于ArcGIS的网络分析/data.mxd",
-              "type": "data",
-              "size": "777.0 KB",
-              "note": "ArcMap 工程文件（配套 data 目录 211 个图层文件）"
-            }
-          ],
-          "steps": [
-            "在 ArcMap 中打开 data.mxd 并加载道路网络数据集",
-            "配置 Network Analyst 扩展模块与道路阻抗属性",
-            "完成最优路径规划、服务区划分与最近设施点求解"
-          ],
-          "labId": "sim-arcgis-network",
-          "labTitle": "ArcMap 10.8 模拟 — Network Analyst (data.mxd)"
-        },
-        {
-          "id": "exp-math-shortest-path",
-          "title": "最短路径分析 C++ 程序实现",
-          "description": "从底层数据结构出发，使用 C++ 编写图论最短路径求解程序，深入理解 Dijkstra 等经典网络优化算法原理。",
-          "tools": [
-            "C++",
-            "图论算法"
-          ],
-          "difficulty": "进阶",
-          "files": [
-            {
-              "name": "实验--最短路径分析C++程序实现.docx",
-              "path": "地理空间建模----地理建模数学基础/实验教程/实验--最短路径分析C++程序实现.docx",
-              "type": "docx",
-              "size": "137.4 KB",
-              "note": "实验指导与代码"
-            }
-          ],
-          "steps": [
-            "阅读实验指导书中的邻接矩阵与图论建模思路",
-            "编写并调试 C++ Dijkstra 最短路径核心求解程序",
-            "输入茶叶运输路网权重并验证最短路径与总耗费"
-          ],
-          "labId": "dijkstra",
-          "labTitle": "Dijkstra 空间路网最短路径与可达性实验"
-        }
-      ],
-      "preThinking": [
-        {
-          "q": "如何将现实中的城市道路网抽象为图论中的「加权网络」？除了几何长度，还可以用哪些地理要素作为路段阻抗？",
-          "hint": "路段阻抗不仅可以是距离，还可以是通行时间、实时拥堵系数、坡度油耗、限速等级或单行道方向约束。"
-        },
-        {
-          "q": "在物流接驳点选址（P-中值模型）与降雨特征分析（基尼系数）中，数学模型如何把空间分布转化为定量决策？",
-          "hint": "通过目标函数（如总加权运输距离最小）或分布不均匀度量（洛伦茨曲线与基尼系数），将定性地理格局转化为可优化指标。"
-        }
-      ],
-      "postThinking": [
-        {
-          "q": "在 ArcMap Network Analyst 模拟中，当主干道突发「施工封控（Barrier）」时，最优路径与服务区等时圈如何变化？这对城市应急选址有何启示？",
-          "hint": "关键路段中断会导致绕行阻抗激增、服务区范围显著收缩，说明应急设施布局需考虑路网冗余度与抗毁性。"
-        },
-        {
-          "q": "Dijkstra 算法要求边权重非负，在实际交通导航中如果遇到动态时变拥堵或转向延误，应如何扩展模型？",
-          "hint": "可引入时间依赖权重函数（Time-dependent Dijkstra）、A* 启发式搜索及路口转向阻抗表（Turn Feature Class）。"
-        }
-      ]
+      "externalDemo": {
+        "label": "K-Means 聚类算法交互式动态演示（Visualizing K-Means Clustering）",
+        "url": "http://tech.nitoyon.com/en/blog/2013/11/07/k-means/"
+      }
     },
     {
       "id": "discriminant",
