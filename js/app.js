@@ -73,6 +73,52 @@
     document.getElementById("metaSummary").textContent = `${mods.length} 个建模方法 · ${expCount} 个实验案例`;
   }
 
+  function updateActiveSidebarOnScroll() {
+    const sections = Array.from(document.querySelectorAll(".module-section"));
+    const navLinks = Array.from(document.querySelectorAll("#sidebarNav .nav-item"));
+    if (!sections.length || !navLinks.length) return;
+
+    let currentId = sections[0].id;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+    if (atBottom) {
+      currentId = sections[sections.length - 1].id;
+    } else {
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 140) {
+          currentId = sec.id;
+        } else {
+          break;
+        }
+      }
+    }
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+    });
+  }
+
+  let scrollSpyBound = false;
+  function bindScrollSpy() {
+    if (scrollSpyBound) return;
+    scrollSpyBound = true;
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            updateActiveSidebarOnScroll();
+            ticking = false;
+          });
+        }
+      },
+      { passive: true }
+    );
+  }
+
   function renderSidebar() {
     const nav = document.getElementById("sidebarNav");
     const mods = state.catalog.modules || [];
@@ -507,6 +553,8 @@
     updateSidebarMeta();
     renderSidebar();
     renderModules();
+    bindScrollSpy();
+    updateActiveSidebarOnScroll();
   }
 
   document.addEventListener("DOMContentLoaded", init);
