@@ -271,10 +271,15 @@
         .map((item, idx) => {
           const noteKey = `${modId}::${kind}::${idx}`;
           const savedNote = state.thinkingNotes[noteKey] || "";
+          const isSocial = !isPre && item.level && item.level.includes("服务社会");
+          const levelTag = item.level
+            ? `<span class="thinking-level-tag ${isSocial ? "level-social" : ""}">${escapeHtml(item.level)}</span>`
+            : "";
           return `
-            <div class="thinking-card ${isPre ? "pre-card" : "post-card"}">
+            <div class="thinking-card ${isPre ? "pre-card" : "post-card"} ${isSocial ? "social-card" : ""}">
               <p class="thinking-q">
                 <span class="thinking-q-num">${isPre ? "课前" : "课后"} Q${idx + 1}</span>
+                ${levelTag}
                 ${escapeHtml(item.q)}
               </p>
               <details class="thinking-hint">
