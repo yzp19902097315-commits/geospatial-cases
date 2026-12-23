@@ -1,0 +1,1 @@
+{"kind": "docx", "totalBlocks": 5, "blocks": [{"type": "p", "text": "PaviaU 数据集"}, {"type": "p", "text": "帕维亚大学数据集是一个高光谱图像数据集，由意大利帕维亚市上空的反射光学系统成像光谱仪 (ROSIS-3) 传感器收集。该图像由 610×340 像素组成，具有 115 个光谱带。图像分为 9 类，共 42,776 个标记样本，包括沥青、草地、砾石、树木、金属板、裸土、沥青、砖块和阴影。"}, {"type": "p", "text": "Pavia数据集预览"}, {"type": "p", "text": "PaviaU.mat"}, {"type": "p", "text": "PaviaU_gt.mat"}]}

@@ -1,0 +1,1060 @@
+{
+  "siteTitle": "地理空间建模案例库",
+  "siteSubtitle": "Geospatial Modeling Case Library",
+  "description": "汇集地理空间建模核心方法论的学习文献、标准规范、实验教程、源码脚本与真实空间数据集，支持在线预览、一键下载与实验案例点赞评价。",
+  "modules": [
+    {
+      "id": "ahp",
+      "name": "层次分析法",
+      "enName": "Analytic Hierarchy Process (AHP)",
+      "icon": "layers",
+      "summary": "定性与定量相结合的多准则决策分析方法，通过构建层次结构模型与判断矩阵求解指标权重，广泛应用于工程比选与城市生命线风险评估。",
+      "literature": [
+        {
+          "title": "GIS-AHP Multi-Decision-Criteria-Analysis for the Optimal Location of Solar Energy Plants (arXiv:2007.15351)",
+          "path": "地理空间建模----层次分析法-/学习文献/GIS-AHP_Multi-Decision-Criteria-Analysis_Solar_Plants.pdf",
+          "type": "pdf",
+          "size": "5.0 MB",
+          "tag": "GIS-AHP 论文"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-ahp-software",
+          "title": "AHP 层次分析法桌面工具实操",
+          "description": "使用专用 AHP 层次分析法软件构建目标层、准则层与方案层，完成两两比较判断矩阵录入、一致性检验（CR < 0.1）与权重综合计算。",
+          "tools": [
+            "AHP 软件",
+            "Windows"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "明确决策目标并划分目标层、准则层与方案层",
+            "在 AHP 软件中按 1–9 标度录入两两比较判断矩阵",
+            "执行一致性检验（要求 CR < 0.10）",
+            "导出指标权重排序并完成敏感性分析"
+          ],
+          "files": [
+            {
+              "name": "AHP_SOFTWARE.exe",
+              "path": "地理空间建模----层次分析法-/实验操作/AHP_SOFTWARE.exe",
+              "type": "exe",
+              "size": "98.2 MB",
+              "note": "桌面应用程序",
+              "externalOnly": true
+            }
+          ],
+          "labId": "ahp",
+          "labTitle": "AHP_SOFTWARE 层次分析法桌面决策工作台"
+        },
+        {
+          "id": "exp-ahp-lifeline",
+          "title": "城市生命线安全工程风险评估综合案例",
+          "description": "结合成都市与湖南省城市生命线安全工程风险评估标准，开展多指标层次权重建模与工程方案比选实战演练。",
+          "tools": [
+            "AHP",
+            "风险评估"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "基于层次分析法的涉铁道路工程方案比选_韩鹏.pdf",
+              "path": "地理空间建模----层次分析法-/实验操作/基于层次分析法的涉铁道路工程方案比选_韩鹏.pdf",
+              "type": "pdf",
+              "size": "877.2 KB",
+              "note": "案例参考"
+            },
+            {
+              "name": "成都市城市生命线安全工程风险评估导则.pdf",
+              "path": "地理空间建模----层次分析法-/实验操作/成都市城市生命线安全工程风险评估导则.pdf",
+              "type": "pdf",
+              "size": "3.5 MB",
+              "note": "评估导则"
+            },
+            {
+              "name": "湖南省城市基础设施生命线安全工程风险评估标准.docx",
+              "path": "地理空间建模----层次分析法-/实验操作/湖南省城市基础设施生命线安全工程风险评估标准.docx",
+              "type": "docx",
+              "size": "3.6 MB",
+              "note": "评估标准"
+            }
+          ],
+          "steps": [
+            "研读成都与湖南城市生命线安全工程风险评估标准",
+            "提炼燃气/供水/排水/桥梁等子系统风险评价指标",
+            "构建层次权重模型并复核涉铁道路方案比选过程"
+          ]
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "在涉铁道路方案比选或城市生命线风险评估中，为何不能直接凭经验赋权，而需要引入「两两比较判断矩阵」？",
+          "hint": "多指标直接打分易受主观尺度漂移影响；两两比较将复杂多准则问题拆解为成对相对重要度判断，并可通过特征向量严格求解一致性权重。"
+        },
+        {
+          "q": "什么是判断矩阵的「逻辑一致性」？如果出现 A 远重要于 B、B 远重要于 C、但 C 又重要于 A，会对权重结果产生什么影响？",
+          "hint": "这属于传递性违背，会导致最大特征值 λmax 远大于阶数 n，使一致性比率 CR ≥ 0.10，求出的权重不可信。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "结合 AHP 工作台实验，当一致性比率 CR ≥ 0.10 时，应如何依据偏差诊断有针对性地修正矩阵，而不是盲目修改？",
+          "hint": "应优先定位与理论一致比值 wi/wj 偏差最大的判断对，结合专家业务认知微调其标度，直至 CR < 0.10。"
+        },
+        {
+          "q": "AHP 依赖专家主观打分，在城市生命线工程等高可靠场景中，如何与客观赋权法（如熵权法）结合提升评估稳健性？",
+          "hint": "可采用「主观 AHP 权重 + 客观熵权/CRITIC 权重」的组合赋权策略，兼顾专家领域知识与监测数据本身的信息量。"
+        }
+      ]
+    },
+    {
+      "id": "clustering",
+      "name": "聚类分析",
+      "enName": "Spatial Cluster Analysis",
+      "icon": "scatter",
+      "summary": "探索空间实体聚集模式与分布规律的无监督学习方法，涵盖划分式（K-means）、基于密度（DBSCAN/HDSC）、基于图论（ASCDT）与流数据（SNN）等空间聚类算法。",
+      "literature": [
+        {
+          "title": "空间聚类分析及应用（专著）",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/空间聚类分析及应用_12870510.pdf",
+          "type": "pdf",
+          "size": "27.2 MB",
+          "tag": "教材专著",
+          "externalOnly": true
+        },
+        {
+          "title": "ASCDT: An Adaptive Spatial Clustering Algorithm Based on Delaunay Triangulation（刘启亮 2011）",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/ASCDT   An adaptive spatial clustering algorithm based on delaunay triangulation刘启亮2011.pdf",
+          "type": "pdf",
+          "size": "2.6 MB",
+          "tag": "核心论文"
+        },
+        {
+          "title": "HDSC: A Density-Based Spatial Clustering Algorithm（Liu Qiliang）",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/Liu_qiliang  HDSC   A density-based spatial clustering algorithm.pdf",
+          "type": "pdf",
+          "size": "3.8 MB",
+          "tag": "核心论文"
+        },
+        {
+          "title": "SNN_flow: Shared Nearest-Neighbor Clustering for Inhomogeneous OD Flows",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/SNN_flowasharednearest-neighbor-basedclusteringmethodforinhomogeneousorigindestinationflows.pdf",
+          "type": "pdf",
+          "size": "12.5 MB",
+          "tag": "流聚类",
+          "externalOnly": true
+        },
+        {
+          "title": "A Distribution-Based Clustering Algorithm for Mining in Large Spatial Databases",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/A Distribution-Based Clustering Algorithm for Mining in Large Spatial Databases.pdf",
+          "type": "pdf",
+          "size": "117.7 KB",
+          "tag": "经典论文"
+        },
+        {
+          "title": "K-means 聚类原理综述（拓展阅读）",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/K-means-2.pdf",
+          "type": "pdf",
+          "size": "1.9 MB",
+          "tag": "算法原理"
+        },
+        {
+          "title": "K-means 算法简介",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/K-means.pdf",
+          "type": "pdf",
+          "size": "360.6 KB",
+          "tag": "算法原理"
+        },
+        {
+          "title": "DBSCAN 密度聚类算法简介",
+          "path": "地理空間建模----聚类分析/学习文献与书籍/DBSCAN.pdf",
+          "type": "pdf",
+          "size": "80.1 KB",
+          "tag": "算法原理"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-cluster-kmeans",
+          "title": "K-means++ 聚类算法 MATLAB 实现",
+          "description": "基于 MATLAB 实现 K-means++ 聚类算法，结合示例数据集完成初始质心优化选择、迭代收敛与空间分组结果可视化。",
+          "tools": [
+            "MATLAB",
+            "Excel"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "加载聚类分析数据.xlsx 并对特征进行标准化预处理",
+            "阅读 kmeans.m 中的 k-means++ 初始质心采样逻辑",
+            "尝试不同簇数 K（2–6）并对比类内平方和与空间分组"
+          ],
+          "files": [
+            {
+              "name": "kmeans.m",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/kmeans.m",
+              "type": "code",
+              "lang": "matlab",
+              "size": "2.3 KB",
+              "note": "MATLAB 源码"
+            },
+            {
+              "name": "K-means.pdf",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/K-means.pdf",
+              "type": "pdf",
+              "size": "360.6 KB",
+              "note": "实验参考"
+            },
+            {
+              "name": "聚类分析数据.xlsx",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/聚类分析数据.xlsx",
+              "type": "xlsx",
+              "size": "9.5 KB",
+              "note": "实验数据"
+            }
+          ],
+          "labId": "sim-matlab-kmeans",
+          "labTitle": "MATLAB R2024a 桌面模拟 — kmeans.m"
+        },
+        {
+          "id": "exp-cluster-dbscan",
+          "title": "DBSCAN 与 HGDSC 密度聚类编程实验",
+          "description": "对比经典 DBSCAN 与层次网格密度空间聚类（HGDSC）算法在非球形空间簇与噪声点识别中的表现。",
+          "tools": [
+            "MATLAB"
+          ],
+          "difficulty": "进阶",
+          "files": [
+            {
+              "name": "DBSCAN.m",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/DBSCAN.m",
+              "type": "code",
+              "lang": "matlab",
+              "size": "5.1 KB",
+              "note": "DBSCAN 源码"
+            },
+            {
+              "name": "HGDSC.m",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/HGDSC.m",
+              "type": "code",
+              "lang": "matlab",
+              "size": "2.9 KB",
+              "note": "HGDSC 源码"
+            },
+            {
+              "name": "DBSCAN.pdf",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/DBSCAN.pdf",
+              "type": "pdf",
+              "size": "80.1 KB",
+              "note": "算法说明"
+            }
+          ],
+          "steps": [
+            "理解 DBSCAN 邻域半径 Eps 与最小点数 MinPts 参数含义",
+            "运行 DBSCAN.m 与 HGDSC.m 对比非球形簇识别效果",
+            "观察噪声点剔除表现并分析密度不均区域的处理差异"
+          ],
+          "labId": "sim-matlab-dbscan",
+          "labTitle": "MATLAB R2024a 桌面模拟 — DBSCAN.m"
+        },
+        {
+          "id": "exp-cluster-spss",
+          "title": "SPSS 聚类分析实验教程与实操",
+          "description": "使用 SPSS 软件对典型样本数据开展系统聚类与快速聚类操作，学习谱系图解读与分类结果评估。",
+          "tools": [
+            "SPSS"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "在 SPSS 中导入 examp6.3.3.sav 样本数据集",
+            "按照图文教程依次执行系统聚类与快速聚类操作",
+            "解读冰柱图与树状谱系图并确定最佳分类数"
+          ],
+          "files": [
+            {
+              "name": "SPSS-聚类分析实验教程.pdf",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/SPSS-聚类分析实验教程.pdf",
+              "type": "pdf",
+              "size": "876.3 KB",
+              "note": "图文教程"
+            },
+            {
+              "name": "examp6.3.3.sav",
+              "path": "地理空間建模----聚类分析/聚类分析实验操作/examp6.3.3.sav",
+              "type": "data",
+              "size": "3.7 KB",
+              "note": "SPSS 数据集"
+            }
+          ],
+          "labId": "sim-spss-cluster",
+          "labTitle": "IBM SPSS Statistics 模拟 — examp6.3.3.sav 聚类分析"
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "空间聚类与普通属性聚类有何本质区别？为什么地理实体聚集往往呈现带状、月牙状或环状等非球形形态？",
+          "hint": "地理现象受地形、河网、交通干道与行政边界约束，常沿线状或面状自然格局分布，因此需要考虑空间邻近性与局部密度。"
+        },
+        {
+          "q": "K-means 需要预先指定簇数 K，而 DBSCAN 只需要半径 ε 与最小点数 MinPts，两者分别适合什么空间分布？",
+          "hint": "K-means 适合球形/凸形且规模相近的簇；DBSCAN 无需预设 K，能识别任意形状高密度簇并自动剔除离群噪声点。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "在 MATLAB kmeans.m 模拟中，为何簇数 K 越大误差平方和 SSE 必然越小，但并不意味着聚类效果越好？",
+          "hint": "当 K 趋近样本总数时 SSE 趋近 0 但失去概括意义；应结合手肘法拐点与轮廓系数（Silhouette Score）综合确定最优 K。"
+        },
+        {
+          "q": "在 DBSCAN.m 实验中，当空间点分布「密度不均」（市中心极密、郊区较疏）时，全局固定 ε 会遇到什么局限？",
+          "hint": "固定 ε 容易把郊区稀疏簇误判为噪声，或把市中心多个子簇合并为一个；文献中的 ASCDT、HDSC 等自适应算法正是为此提出。"
+        }
+      ]
+    },
+    {
+      "id": "math-foundation",
+      "name": "地理建模数学基础",
+      "enName": "Mathematical Foundations of Geospatial Modeling",
+      "icon": "network",
+      "summary": "涵盖图论与网络分析、最短路径算法、洛伦茨曲线、基尼系数及 P-中值设施选址等地理空间建模核心数学理论与实践。",
+      "literature": [
+        {
+          "title": "基于洛伦茨曲线和基尼系数的降雨时间分布特征分析（杨星明）",
+          "path": "地理空间建模----地理建模数学基础/实验教程/学习论文---基于洛伦茨曲线和基尼系数的降雨时间分布特征分析_杨星明.pdf",
+          "type": "pdf",
+          "size": "114.0 KB",
+          "tag": "统计特征"
+        },
+        {
+          "title": "基于 P-中值模型的保山烟草卷烟物流接驳点选址研究（尹许程）",
+          "path": "地理空间建模----地理建模数学基础/实验教程/学习论文--基于P-中值模型的保山烟草卷烟物流接驳点选址研究_尹许程.pdf",
+          "type": "pdf",
+          "size": "1.0 MB",
+          "tag": "选址优化"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-math-arcgis-network",
+          "title": "基于 ArcGIS 的空间网络分析实验",
+          "description": "利用 ArcGIS Network Analyst 开展道路网络数据集构建、最优路径规划、服务区划分与最近设施点查找实验。",
+          "tools": [
+            "ArcGIS"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "基于ArcGIS的网咯分析.doc",
+              "path": "地理空间建模----地理建模数学基础/实验--基于ArcGIS的网络分析/基于ArcGIS的网咯分析.doc",
+              "type": "docx",
+              "size": "2.2 MB",
+              "note": "实验指导书"
+            },
+            {
+              "name": "data.mxd",
+              "path": "地理空间建模----地理建模数学基础/实验--基于ArcGIS的网络分析/data.mxd",
+              "type": "data",
+              "size": "777.0 KB",
+              "note": "ArcMap 工程文件（配套 data 目录 211 个图层文件）"
+            }
+          ],
+          "steps": [
+            "在 ArcMap 中打开 data.mxd 并加载道路网络数据集",
+            "配置 Network Analyst 扩展模块与道路阻抗属性",
+            "完成最优路径规划、服务区划分与最近设施点求解"
+          ],
+          "labId": "sim-arcgis-network",
+          "labTitle": "ArcMap 10.8 模拟 — Network Analyst (data.mxd)"
+        },
+        {
+          "id": "exp-math-shortest-path",
+          "title": "最短路径分析 C++ 程序实现",
+          "description": "从底层数据结构出发，使用 C++ 编写图论最短路径求解程序，深入理解 Dijkstra 等经典网络优化算法原理。",
+          "tools": [
+            "C++",
+            "图论算法"
+          ],
+          "difficulty": "进阶",
+          "files": [
+            {
+              "name": "实验--最短路径分析C++程序实现.docx",
+              "path": "地理空间建模----地理建模数学基础/实验教程/实验--最短路径分析C++程序实现.docx",
+              "type": "docx",
+              "size": "137.4 KB",
+              "note": "实验指导与代码"
+            }
+          ],
+          "steps": [
+            "阅读实验指导书中的邻接矩阵与图论建模思路",
+            "编写并调试 C++ Dijkstra 最短路径核心求解程序",
+            "输入茶叶运输路网权重并验证最短路径与总耗费"
+          ],
+          "labId": "dijkstra",
+          "labTitle": "Dijkstra 空间路网最短路径与可达性实验"
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "如何将现实中的城市道路网抽象为图论中的「加权网络」？除了几何长度，还可以用哪些地理要素作为路段阻抗？",
+          "hint": "路段阻抗不仅可以是距离，还可以是通行时间、实时拥堵系数、坡度油耗、限速等级或单行道方向约束。"
+        },
+        {
+          "q": "在物流接驳点选址（P-中值模型）与降雨特征分析（基尼系数）中，数学模型如何把空间分布转化为定量决策？",
+          "hint": "通过目标函数（如总加权运输距离最小）或分布不均匀度量（洛伦茨曲线与基尼系数），将定性地理格局转化为可优化指标。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "在 ArcMap Network Analyst 模拟中，当主干道突发「施工封控（Barrier）」时，最优路径与服务区等时圈如何变化？这对城市应急选址有何启示？",
+          "hint": "关键路段中断会导致绕行阻抗激增、服务区范围显著收缩，说明应急设施布局需考虑路网冗余度与抗毁性。"
+        },
+        {
+          "q": "Dijkstra 算法要求边权重非负，在实际交通导航中如果遇到动态时变拥堵或转向延误，应如何扩展模型？",
+          "hint": "可引入时间依赖权重函数（Time-dependent Dijkstra）、A* 启发式搜索及路口转向阻抗表（Turn Feature Class）。"
+        }
+      ]
+    },
+    {
+      "id": "discriminant",
+      "name": "判别分类",
+      "enName": "Discriminant Analysis & Classification",
+      "icon": "classify",
+      "summary": "基于已有类别样本建立判别函数对未知样本进行精准归类，涵盖贝叶斯决策、费希尔（Fisher）线性判别与高光谱遥感作物分类。",
+      "literature": [
+        {
+          "title": "一种基于多因子贝叶斯决策的地图图像视觉平衡度计算框架（徐晔秋）",
+          "path": "地理空间建模----判别分类-/学习文献/一种基于多因子贝叶斯决策的...地图图像视觉平衡度计算框架_徐晔秋.pdf",
+          "type": "pdf",
+          "size": "3.4 MB",
+          "tag": "贝叶斯决策"
+        },
+        {
+          "title": "基于费希尔判别法的上市百货零售公司财务风险预警模型研究（练舒榆）",
+          "path": "地理空间建模----判别分类-/学习文献/基于费希尔判别法的上市百货零售公司财务风险预警模型研究_练舒榆.pdf",
+          "type": "pdf",
+          "size": "168.9 KB",
+          "tag": "费希尔判别"
+        },
+        {
+          "title": "基于随机森林与费希尔判别法的区块链企业财务预警模型研究（余欣然）",
+          "path": "地理空间建模----判别分类-/学习文献/基于随机森林与费希尔判别法的区块链企业财务预警模型研究_余欣然.pdf",
+          "type": "pdf",
+          "size": "283.5 KB",
+          "tag": "集成判别"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-disc-fisher-iris",
+          "title": "鸢尾花费希尔（Fisher）判别分析实验",
+          "description": "基于经典鸢尾花多维特征数据集，构建费希尔线性判别函数，分析类间离散度与类内离散度并检验分类准确率。",
+          "tools": [
+            "费希尔判别",
+            "统计分析"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "整理鸢尾花多维形态特征训练样本与类别标签",
+            "计算类内离散度矩阵 Sw 与类间离散度矩阵 Sb",
+            "求解费希尔线性判别投影方向并检验交叉分类精度"
+          ],
+          "files": [
+            {
+              "name": "费希尔判别 - 鸢尾花费希尔判别分析实验报告.docx",
+              "path": "地理空间建模----判别分类-/实验教程/费希尔判别   -鸢尾花费希尔判别分析实验报告.docx",
+              "type": "docx",
+              "size": "1.3 MB",
+              "note": "实验报告范本"
+            }
+          ],
+          "labId": "discriminant",
+          "labTitle": "Fisher 线性判别与混淆矩阵实验（鸢尾花）"
+        },
+        {
+          "id": "exp-disc-hyperspectral",
+          "title": "基于高光谱数据的作物分类综合实验",
+          "description": "结合 Indian Pines、PaviaU 与 Toulouse 高光谱遥感公开数据集及前沿深度学习分类论文（MSLKCNN），开展农作物精细分类实践。",
+          "tools": [
+            "高光谱遥感",
+            "深度学习"
+          ],
+          "difficulty": "进阶",
+          "files": [
+            {
+              "name": "indiapine.zip",
+              "path": "地理空间建模----判别分类-/实验教程/基于高光谱数据开展作物分类的数据和论文/indiapine.zip",
+              "type": "archive",
+              "size": "7.4 MB",
+              "note": "高光谱数据集"
+            },
+            {
+              "name": "IndiaPine介绍.docx",
+              "path": "地理空间建模----判别分类-/实验教程/基于高光谱数据开展作物分类的数据和论文/IndiaPine介绍.docx",
+              "type": "docx",
+              "size": "1.8 MB",
+              "note": "数据说明"
+            },
+            {
+              "name": "PaviaU介绍.docx",
+              "path": "地理空间建模----判别分类-/实验教程/基于高光谱数据开展作物分类的数据和论文/PaviaU介绍.docx",
+              "type": "docx",
+              "size": "404.4 KB",
+              "note": "数据说明"
+            },
+            {
+              "name": "两篇论文简介.docx",
+              "path": "地理空间建模----判别分类-/实验教程/基于高光谱数据开展作物分类的数据和论文/两篇论文简介.docx",
+              "type": "docx",
+              "size": "20.4 KB",
+              "note": "导读摘要"
+            },
+            {
+              "name": "LIU 2025 MSLKCNN (AAM).pdf",
+              "path": "地理空间建模----判别分类-/实验教程/基于高光谱数据开展作物分类的数据和论文/LIU 2025 MSLKCNN (AAM).pdf",
+              "type": "pdf",
+              "size": "7.4 MB",
+              "note": "前沿论文"
+            },
+            {
+              "name": "Toulouse Hyperspectral DataSet.pdf",
+              "path": "地理空间建模----判别分类-/实验教程/基于高光谱数据开展作物分类的数据和论文/Toulouse Hyperspectral DataSet.pdf",
+              "type": "pdf",
+              "size": "5.7 MB",
+              "note": "数据集论文"
+            }
+          ],
+          "steps": [
+            "解压 indiapine.zip 并阅读 IndiaPine 与 PaviaU 数据说明",
+            "了解高光谱波段特征与地物光谱曲线可分性",
+            "结合 MSLKCNN 与 Toulouse 论文复现作物分类评估指标"
+          ]
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "判别分类（监督学习）与聚类分析（无监督学习）在训练数据、建模目标和精度验证方式上有哪些根本差异？",
+          "hint": "判别分类依赖已知类别标签的训练样本建立判别边界，并用混淆矩阵、OA、Kappa 检验分类精度；聚类则在无标签下探索潜在分组。"
+        },
+        {
+          "q": "Fisher 线性判别的核心是「类间离散度最大、类内离散度最小」，为何这一投影准则能提升特征空间的可分性？",
+          "hint": "它在降维投影时同时拉远不同类别中心、压缩同类样本波动，使投影后各类重叠区域最小化。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "在鸢尾花判别实验中，对比「共协方差马氏距离（LDA）」与「欧氏距离」的精度差异，说明考虑特征相关性为何关键？",
+          "hint": "马氏距离消除了特征量纲差异与变量间共线性影响，使决策边界贴合数据真实的椭圆分布形态。"
+        },
+        {
+          "q": "面对高光谱遥感（如 Indian Pines 数百个波段）作物分类，传统线性判别容易遇到什么问题？深度学习如何改进？",
+          "hint": "高维小样本易导致类内协方差矩阵奇异与过拟合（Hughes 现象）；MSLKCNN 等深度网络通过多尺度空谱卷积自动提取判别特征。"
+        }
+      ]
+    },
+    {
+      "id": "regression",
+      "name": "相关与回归分析",
+      "enName": "Correlation & Spatial Regression Analysis",
+      "icon": "trend",
+      "summary": "量化地理要素间的相关关系与因果回归模型，覆盖普通最小二乘法（OLS）以及考虑空间自相关的 SEM、SAR、SDM 等空间回归模型。",
+      "literature": [
+        {
+          "title": "The GWR Route Map: A Guide to the Informed Application of Geographically Weighted Regression (Comber et al., arXiv:2004.06070)",
+          "path": "地理空间建模----相关与回归分析/学习文献/The_GWR_Route_Map_Geographically_Weighted_Regression.pdf",
+          "type": "pdf",
+          "size": "2.1 MB",
+          "tag": "GWR 综述"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-reg-arcgis",
+          "title": "ArcGIS 空间回归分析软件实验",
+          "description": "在 ArcGIS 环境下运用 OLS 与地理加权回归（GWR）工具分析空间要素关系并检验残差空间自相关性。",
+          "tools": [
+            "ArcGIS"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "实验报告---回归分析.pdf",
+              "path": "地理空间建模----相关与回归分析/ARCGIS软件实验教程和数据/实验报告---回归分析.pdf",
+              "type": "pdf",
+              "size": "2.8 MB",
+              "note": "实验报告教程"
+            },
+            {
+              "name": "data_exp11.rar",
+              "path": "地理空间建模----相关与回归分析/ARCGIS软件实验教程和数据/data_exp11.rar",
+              "type": "archive",
+              "size": "27.7 MB",
+              "note": "ArcGIS 实验数据包",
+              "externalOnly": true
+            }
+          ],
+          "steps": [
+            "解压 data_exp11.rar 并在 ArcGIS 中加载空间样本图层",
+            "运行普通最小二乘法（OLS）并检验 VIF 与空间自相关",
+            "对比地理加权回归（GWR）的局部系数与 R² 提升效果"
+          ]
+        },
+        {
+          "id": "exp-reg-geoda",
+          "title": "GeoDa 哥伦比亚市镇数据 OLS 实践（90 分钟）",
+          "description": "使用 GeoDa 软件加载哥伦比亚市镇矢量数据，完成空间权重矩阵构建、Moran's I 检验与 OLS 空间诊断。",
+          "tools": [
+            "GeoDa"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "解压哥伦比亚市镇 Shapefile 矢量数据并导入 GeoDa",
+            "构建 Queen/Rook 空间权重矩阵并计算全局 Moran's I",
+            "按照 90 分钟实践步骤完成 OLS 诊断与残差检验"
+          ],
+          "files": [
+            {
+              "name": "哥伦比亚市镇数据_OLS实践_90分钟.docx",
+              "path": "地理空间建模----相关与回归分析/GeoDa软件实验教程和数据/哥伦比亚市镇数据_OLS实践_90分钟.docx",
+              "type": "docx",
+              "size": "44.5 KB",
+              "note": "实验步骤文档"
+            },
+            {
+              "name": "MASTER_SHAPEFILE_COLOMBIA_3.rar",
+              "path": "地理空间建模----相关与回归分析/GeoDa软件实验教程和数据/MASTER_SHAPEFILE_COLOMBIA_3.rar",
+              "type": "archive",
+              "size": "1.7 MB",
+              "note": "Shapefile 矢量数据"
+            }
+          ],
+          "labId": "sim-geoda-ols",
+          "labTitle": "GeoDa 1.22 空间计量模拟 — 哥伦比亚市镇 OLS 与 Moran I"
+        },
+        {
+          "id": "exp-reg-r",
+          "title": "R 语言空间回归建模（SLR / SEM / SAR / SDM）",
+          "description": "基于 meuse 土壤重金属数据集，使用 R 语言 spatialreg 包依次构建线性回归、空间误差模型、空间滞后模型与空间杜宾模型。",
+          "tools": [
+            "R 语言"
+          ],
+          "difficulty": "进阶",
+          "files": [
+            {
+              "name": "spatial_regression_models.R",
+              "path": "地理空间建模----相关与回归分析/R编程实验教程/spatial_regression_models.R",
+              "type": "code",
+              "lang": "r",
+              "size": "1.2 KB",
+              "note": "R 源码脚本"
+            },
+            {
+              "name": "使用 R 进行空间回归建模与分析（基于 meuse 数据集）实验讲义.pdf",
+              "path": "地理空间建模----相关与回归分析/R编程实验教程/使用 R 进行空间回归建模与分析（基于 meuse 数据集）实验讲义.pdf",
+              "type": "pdf",
+              "size": "299.2 KB",
+              "note": "配套讲义"
+            }
+          ],
+          "steps": [
+            "安装 sp、spdep、sf、spatialreg 等 R 语言空间分析包",
+            "加载 meuse 土壤重金属数据集并构建 KNN 空间权重矩阵",
+            "依次拟合 SLR、MLR、SEM、SAR、SDM 模型并对比 AIC"
+          ],
+          "labId": "sim-rstudio-spatialreg",
+          "labTitle": "RStudio IDE 模拟 — spatial_regression_models.R"
+        },
+        {
+          "id": "exp-reg-soil",
+          "title": "土壤重金属与环境变量回归拟合数据集",
+          "description": "提供真实采样的土壤重金属含量与多维环境变量表格数据，用于多元线性回归与非线性拟合实战练习。",
+          "tools": [
+            "Excel",
+            "数据分析"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "预览土壤重金属与环境变量.xlsx 核查缺失值与量纲",
+            "计算重金属含量与各环境变量间的相关系数矩阵",
+            "建立多元回归拟合方程并分析主要环境影响因子"
+          ],
+          "files": [
+            {
+              "name": "土壤重金属和环境变量.xlsx",
+              "path": "地理空间建模----相关与回归分析/土壤重金属回归拟合实验数据/土壤重金属和环境变量.xlsx",
+              "type": "xlsx",
+              "size": "54.6 KB",
+              "note": "实验数据集"
+            }
+          ],
+          "labId": "regression",
+          "labTitle": "OLS 回归拟合与残差统计诊断工作台"
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "经典最小二乘法（OLS）假设观测残差相互独立，为什么地理空间数据（如土壤重金属、市镇经济）常违背这一假设？",
+          "hint": "依据地理学第一定律，空间上越邻近的事物越相似，存在显著空间自相关与空间异质性。"
+        },
+        {
+          "q": "若残差存在显著空间自相关（Moran I 显著大于 0），继续使用传统 OLS 会对回归系数与显著性检验造成什么偏差？",
+          "hint": "会导致系数估计非有效（甚至有偏）且标准误被低估，容易把原本不显著的变量误判为统计显著。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "结合 RStudio spatial_regression_models.R 模拟结果，对比 OLS、SEM、SAR、SDM 的 AIC 与 R²，解释空间项带来的提升。",
+          "hint": "SEM 吸收了误差项的空间自相关，SAR/SDM 刻画了邻域因变量与自变量的空间溢出效应，因此 AIC 显著降低、拟合更优。"
+        },
+        {
+          "q": "结合 GeoDa 实践与 GWR 文献，比较「全局空间回归（SAR/SEM）」与「地理加权回归（GWR）」的适用边界。",
+          "hint": "SAR/SEM 假设回归系数在全局恒定，侧重空间依赖与溢出；GWR 允许系数随地理位置变化，侧重揭示空间非平稳性。"
+        }
+      ]
+    },
+    {
+      "id": "interpolation",
+      "name": "空间插值",
+      "enName": "Spatial Interpolation (Kriging & IDW)",
+      "icon": "grid",
+      "summary": "依据离散监测站点的观测数据推估连续地理表面分布，重点掌握反距离权重（IDW）与地统计克里金（Kriging）插值方法。",
+      "literature": [
+        {
+          "title": "Augmenting Ground-Level PM2.5 Prediction via Kriging-Based Pseudo-Label Generation (arXiv:2401.04265)",
+          "path": "地理空间建模----空间插值/学习文献/Kriging_Spatial_Interpolation_PM25_Prediction.pdf",
+          "type": "pdf",
+          "size": "1.2 MB",
+          "tag": "克里金插值"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-interp-kriging",
+          "title": "克里金插值与地理探测器综合实验",
+          "description": "结合 PM2.5 监测数据源与降雨量/蒸发量站点数据，完成空间变差函数拟合、普通克里金插值制图及驱动因子综合分析。",
+          "tools": [
+            "ArcGIS",
+            "地统计",
+            "CSV"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "克里金插值和地理探测器综合实验.pdf",
+              "path": "地理空间建模----空间插值/实验操作/克里金插值和地理探测器综合实验.pdf",
+              "type": "pdf",
+              "size": "1.1 MB",
+              "note": "综合实验指导"
+            },
+            {
+              "name": "降雨量与蒸发量.csv",
+              "path": "地理空间建模----空间插值/实验操作/降雨量与蒸发量.csv",
+              "type": "csv",
+              "size": "4.3 KB",
+              "note": "站点数据（支持在线表格预览）"
+            },
+            {
+              "name": "PM25-DataSource-main.zip",
+              "path": "地理空间建模----空间插值/实验操作/PM25-DataSource-main.zip",
+              "type": "archive",
+              "size": "22.5 MB",
+              "note": "PM2.5 完整数据源",
+              "externalOnly": true
+            }
+          ],
+          "steps": [
+            "预览降雨量与蒸发量.csv 及解压 PM2.5 监测站点数据",
+            "计算实验半变异函数并选择球状/高斯/指数理论模型拟合",
+            "执行普通克里金插值制图并结合地理探测器分析驱动因子"
+          ],
+          "labId": "sim-arcgis-kriging",
+          "labTitle": "ArcMap 10.8 模拟 — Geostatistical Analyst 克里金/IDW"
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "离散监测站点（PM2.5、降雨量）如何推估连续表面？反距离权重（IDW）与克里金（Kriging）的本质区别是什么？",
+          "hint": "IDW 是确定性插值，仅按距离反比赋权；克里金基于地统计学半变异函数，兼顾距离与空间自相关结构，且能给出估计方差。"
+        },
+        {
+          "q": "半变异函数中的「块金值（Nugget）」「基台值（Sill）」和「变程（Range）」分别代表什么地理含义？",
+          "hint": "块金值反映微观变异与测量误差；基台值是空间变异总方差上限；变程表示空间自相关存在的有效距离范围。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "在 ArcMap Geostatistical Analyst 模拟中，对比 IDW 与普通克里金的 LOOCV RMSE，解释为何 IDW 易出现「牛眼效应」？",
+          "hint": "IDW 严格依赖局部点距离反比且不考虑空间结构与样本聚集遮蔽效应，在极值站点附近容易形成同心圆状孤立高低中心。"
+        },
+        {
+          "q": "当研究区地形高差大或空间趋势明显时，普通克里金有何局限？如何结合外部协变量改进？",
+          "hint": "普通克里金假设二阶平稳（均值恒定）；存在显著趋势时可采用泛克里金（Universal Kriging）或回归克里金（Regression Kriging）。"
+        }
+      ]
+    },
+    {
+      "id": "geodetector",
+      "name": "地理探测器",
+      "enName": "Geographical Detector (GeoDetector)",
+      "icon": "radar",
+      "summary": "用于探测空间分异性并揭示其背后驱动因子的统计学方法，包含因子探测、交互作用探测、风险区探测与生态探测四大模块。",
+      "literature": [
+        {
+          "title": "地理探测器：原理与展望（王劲峰、徐成东）",
+          "path": "地理空间建模----地理探测器-/学习文献/地理探测器：原理与展望.pdf",
+          "type": "pdf",
+          "size": "5.4 MB",
+          "tag": "奠基论文"
+        },
+        {
+          "title": "Geographical detector-based stratified regression kriging strategy for mapping soil organic carbon",
+          "path": "地理空间建模----地理探测器-/学习文献/Geographical detector-based stratified regression kriging strategy for mapping soil organic carbon with high spatial heterogeneity.pdf",
+          "type": "pdf",
+          "size": "5.1 MB",
+          "tag": "SCI 论文"
+        },
+        {
+          "title": "Geographical Detectors-Based Health Risk Assessment",
+          "path": "地理空间建模----地理探测器-/学习文献/Geographical Detectors‐Based Health Risk.pdf",
+          "type": "pdf",
+          "size": "714.1 KB",
+          "tag": "健康风险"
+        },
+        {
+          "title": "Influence of Planting Patterns on Fluoroquinolone Residues in Soil",
+          "path": "地理空间建模----地理探测器-/学习文献/Influence of planting patterns on fluoroquinolone residues in the soil of an.pdf",
+          "type": "pdf",
+          "size": "552.4 KB",
+          "tag": "土壤应用"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-gd-excel",
+          "title": "Excel 地理探测器工具实验教程",
+          "description": "使用官方 Excel 版 GeoDetector 工具配合 NDVI 与 Toy 示例数据集，快速上手因子探测 q 值计算与双因子交互作用分析。",
+          "tools": [
+            "Excel",
+            "GeoDetector"
+          ],
+          "difficulty": "入门",
+          "steps": [
+            "阅读地理探测器实验教程与操作流程图解",
+            "解压 NDVI 或 Toy 示例包并整理离散化后的自变量分层",
+            "在 Excel 工具中运行因子探测、交互探测与风险区探测"
+          ],
+          "files": [
+            {
+              "name": "实验教程--地理探测器.pdf",
+              "path": "地理空间建模----地理探测器-/EXCEL工具实验教程/实验教程--地理探测器.pdf",
+              "type": "pdf",
+              "size": "1.6 MB",
+              "note": "实验教程"
+            },
+            {
+              "name": "地理探测器实验参考流程.pdf",
+              "path": "地理空间建模----地理探测器-/EXCEL工具实验教程/地理探测器实验参考流程.pdf",
+              "type": "pdf",
+              "size": "3.1 MB",
+              "note": "操作流程图解"
+            },
+            {
+              "name": "GeoDetector_2015_Example_NDVIDataset.zip",
+              "path": "地理空间建模----地理探测器-/EXCEL工具实验教程/GeoDetector_2015_Example_NDVIDataset.zip",
+              "type": "archive",
+              "size": "23.5 MB",
+              "note": "NDVI 示例包",
+              "externalOnly": true
+            },
+            {
+              "name": "GeoDetector_2015_Example_ToyDataset.zip",
+              "path": "地理空间建模----地理探测器-/EXCEL工具实验教程/GeoDetector_2015_Example_ToyDataset.zip",
+              "type": "archive",
+              "size": "23.3 MB",
+              "note": "Toy 示例包",
+              "externalOnly": true
+            },
+            {
+              "name": "data_exp11.rar",
+              "path": "地理空间建模----地理探测器-/EXCEL工具实验教程/data_exp11.rar",
+              "type": "archive",
+              "size": "27.7 MB",
+              "note": "补充实验数据",
+              "externalOnly": true
+            }
+          ],
+          "labId": "sim-excel-geodetector",
+          "labTitle": "Microsoft Excel 模拟 — GeoDetector 插件工作簿"
+        },
+        {
+          "id": "exp-gd-r",
+          "title": "R 语言地理探测器编程实验",
+          "description": "在 R 环境中安装并调用 geodetector 扩展包，对土壤测试数据执行自动化分层异质性检测与批量因子分析。",
+          "tools": [
+            "R 语言",
+            "GeoDetector"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "geodetector.pdf",
+              "path": "地理空间建模----地理探测器-/R语言编程实验教程/geodetector.pdf",
+              "type": "pdf",
+              "size": "94.6 KB",
+              "note": "CRAN 官方手册"
+            },
+            {
+              "name": "Geo_detector_R.txt",
+              "path": "地理空间建模----地理探测器-/R语言编程实验教程/Geo_detector_R.txt",
+              "type": "code",
+              "lang": "text",
+              "size": "1.7 KB",
+              "note": "R 包信息说明"
+            },
+            {
+              "name": "geodetector_1.0-3.tar.gz",
+              "path": "地理空间建模----地理探测器-/R语言编程实验教程/geodetector_1.0-3.tar.gz",
+              "type": "archive",
+              "size": "3.2 MB",
+              "note": "R 源码安装包"
+            },
+            {
+              "name": "测试数据土壤.xlsx",
+              "path": "地理空间建模----地理探测器-/R语言编程实验教程/测试数据土壤.xlsx",
+              "type": "xlsx",
+              "size": "20.1 KB",
+              "note": "土壤测试数据"
+            }
+          ],
+          "steps": [
+            "安装 geodetector_1.0-3.tar.gz 扩展包并查阅官方手册",
+            "导入测试数据土壤.xlsx 检查因变量与分层因子格式",
+            "运行 R 脚本批量输出各因子 q 值与显著性 p 值"
+          ],
+          "labId": "sim-rstudio-geodetector",
+          "labTitle": "RStudio IDE 模拟 — geodetector R 包"
+        },
+        {
+          "id": "exp-gd-improved",
+          "title": "改进的地理探测器论文学习与实现",
+          "description": "精读基于地理探测器分层回归克里金（GD-SRK）的改进方法论文，并结合实现笔记开展高空间异质性区域制图实践。",
+          "tools": [
+            "改进算法",
+            "空间异质性"
+          ],
+          "difficulty": "进阶",
+          "files": [
+            {
+              "name": "GD.docx",
+              "path": "地理空间建模----地理探测器-/改进的地理探测器论文学习和实现/GD.docx",
+              "type": "docx",
+              "size": "112.8 KB",
+              "note": "学习与实现文档"
+            },
+            {
+              "name": "Geographical detector-based stratified regression kriging strategy.pdf",
+              "path": "地理空间建模----地理探测器-/改进的地理探测器论文学习和实现/Geographical detector-based stratified regression kriging strategy for mapping soil organic carbon with high spatial heterogeneity.pdf",
+              "type": "pdf",
+              "size": "5.1 MB",
+              "note": "对应原文"
+            }
+          ],
+          "steps": [
+            "精读 GD-SRK 改进地理探测器 SCI 原文方法章节",
+            "对照 GD.docx 学习笔记梳理分层回归克里金实现流程",
+            "分析高空间异质性区域下改进模型的精度优势"
+          ]
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "地理探测器用于度量空间分层异质性，与传统线性回归相比，它在探测非线性关系与类别因子方面有何优势？",
+          "hint": "地理探测器不要求线性假设，无多重共线性困扰，天然适用于地貌、土壤类型、土地利用等类别型地理因子。"
+        },
+        {
+          "q": "为什么在使用地理探测器之前，必须将高程、气温、降水等连续型自变量进行「离散化分层」？",
+          "hint": "q 统计量通过比较各分层内方差之和与总方差的比值来度量解释力，因此自变量必须先划分为离散的空间层。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "结合 Excel 与 RStudio 地理探测器模拟，观察交互探测矩阵，为何两个地理因子叠加常呈现「双因子增强」或「非线性增强」？",
+          "hint": "地理环境要素往往存在协同耦合效应（如地形与降水共同塑造植被和土壤有机碳），联合分层后层内异质性进一步降低。"
+        },
+        {
+          "q": "不同的离散化方法（等间距、自然断点、分位数）和分类数会影响 q 值大小，科研中应如何科学选参？",
+          "hint": "可借助最优参数地理探测器（OPGD）对多种离散化方式与分类数进行网格搜索，选取使 q 值最大的最优空间尺度分层。"
+        }
+      ]
+    },
+    {
+      "id": "markov",
+      "name": "马尔可夫预测",
+      "enName": "Markov Chain Prediction",
+      "icon": "state",
+      "summary": "利用状态转移概率矩阵刻画地理现象与区域经济状态的动态演变规律，预测未来多阶段空间格局与稳态分布。",
+      "literature": [
+        {
+          "title": "A Markov Model of Land Use Dynamics (Campillo et al., arXiv:1107.0785)",
+          "path": "地理空间建模---- 马尔可夫预测/学习文献/A_Markov_Model_of_Land_Use_Dynamics.pdf",
+          "type": "pdf",
+          "size": "3.4 MB",
+          "tag": "马尔可夫建模"
+        }
+      ],
+      "experiments": [
+        {
+          "id": "exp-markov-income",
+          "title": "区域收入演变马尔可夫预测综合实践",
+          "description": "基于区域收入长时序统计数据，构建传统与空间马尔可夫转移概率矩阵，预测区域收入等级演变趋势并撰写实验报告。",
+          "tools": [
+            "马尔可夫链",
+            "区域经济"
+          ],
+          "difficulty": "中级",
+          "files": [
+            {
+              "name": "马尔可夫预测实验报告参考教程.pdf",
+              "path": "地理空间建模---- 马尔可夫预测/实验数据和示例/马尔可夫预测实验报告参考教程.pdf",
+              "type": "pdf",
+              "size": "3.4 MB",
+              "note": "参考教程"
+            },
+            {
+              "name": "区域收入综合实践_修订_20261011.zip",
+              "path": "地理空间建模---- 马尔可夫预测/实验数据和示例/区域收入综合实践_修订_20261011.zip",
+              "type": "archive",
+              "size": "1.1 MB",
+              "note": "实践数据包"
+            }
+          ],
+          "steps": [
+            "解压区域收入综合实践数据包并查看各期收入分级表",
+            "统计相邻时期状态转移频数并归一化得到转移概率矩阵",
+            "预测未来多期区域收入等级演变趋势与稳态分布"
+          ],
+          "labId": "markov",
+          "labTitle": "马尔可夫链区域收入演变预测工作台"
+        }
+      ],
+      "preThinking": [
+        {
+          "q": "什么是马尔可夫链的「无后效性」？在区域收入演变或土地利用预测中，如何基于历史面板数据统计转移概率矩阵？",
+          "hint": "无后效性指未来状态仅取决于当前状态而与更早历史无关；转移概率矩阵可通过统计相邻两期各状态间的转移频数并按行归一化得到。"
+        },
+        {
+          "q": "状态转移矩阵主对角线概率 pii 越大，说明区域发展格局具有怎样的动态特征？",
+          "hint": "主对角线概率越高，说明各等级保持原状的惯性越强、向上或向下跨越等级的流动性越低，容易形成路径依赖。"
+        }
+      ],
+      "postThinking": [
+        {
+          "q": "在马尔可夫工作台中，调高高低收入区对角线概率并观察稳态分布 π 与平均滞留期数，这反映了区域经济中的什么现象？",
+          "hint": "平均滞留期数 1/(1-pii) 显著拉长，说明区域间容易出现两极分化或「俱乐部趋同」固化现象。"
+        },
+        {
+          "q": "传统马尔可夫链忽略了地理邻域的溢出作用，「空间马尔可夫链」如何将空间背景纳入转移概率矩阵？",
+          "hint": "空间马尔可夫链按邻域空间滞后等级将传统转移矩阵分解为多个条件转移矩阵，从而量化高/低水平邻域对本区域跃迁的带动或制约作用。"
+        }
+      ]
+    }
+  ]
+}

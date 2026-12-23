@@ -1,0 +1,9 @@
+地理空间建模案例库 - 纯静态网站部署说明
+==================================================
+本目录为 100% 纯静态网站，无需 Python 或任何后端服务，
+包含全部 8 大建模方法、14 个桌面软件模拟交互器、文献集与案例资源。
+
+Cloudflare Pages 上传步骤：
+1. 登录 https://dash.cloudflare.com/
+2. 左侧菜单点击 Workers & Pages -> Create -> Pages -> Upload assets
+3. 输入项目名称后，直接将整个 dist_cf 文件夹拖入上传区域即可生成 https://xxx.pages.dev 链接。
