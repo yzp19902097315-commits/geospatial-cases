@@ -413,8 +413,8 @@
         }
       ],
       "externalDemo": {
-        "label": "K-Means 聚类算法交互式动态演示（Visualizing K-Means Clustering）",
-        "url": "http://tech.nitoyon.com/en/blog/2013/11/07/k-means/"
+        "label": "聚类比较 | 制图游乐场（Clustering Comparison）",
+        "url": "https://cartography-playground.gitlab.io/playgrounds/clustering-comparison/"
       }
     },
     {
