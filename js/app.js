@@ -265,19 +265,20 @@
     if (!items || !items.length) {
       return `<div class="empty-lit">暂无内容。</div>`;
     }
-    const labelPrefix = kind === "pre" ? "课前 Q" : kind === "post" ? "课后 Q" : "迁移 ";
-    const cardClass = kind === "pre" ? "pre-card" : kind === "post" ? "post-card" : "transfer-card";
-    const placeholderText =
-      kind === "pre" ? "预习思考" : kind === "post" ? "课后总结" : "迁移实验方案与思考";
+    const isPre = kind === "pre";
     return `<div class="thinking-grid">
       ${items
         .map((item, idx) => {
+          const isTransfer = !isPre && Boolean(item.isTransfer);
           const noteKey = `${modId}::${kind}::${idx}`;
           const savedNote = state.thinkingNotes[noteKey] || "";
+          const badgeText = isTransfer ? "迁移实验" : `${isPre ? "课前" : "课后"} Q${idx + 1}`;
+          const cardClass = isPre ? "pre-card" : isTransfer ? "transfer-card transfer-full" : "post-card";
+          const placeholderText = isTransfer ? "迁移实验方案与思考" : isPre ? "预习思考" : "课后总结";
           return `
             <div class="thinking-card ${cardClass}">
               <p class="thinking-q">
-                <span class="thinking-q-num">${labelPrefix}${idx + 1}</span>
+                <span class="thinking-q-num ${isTransfer ? "transfer-num" : ""}">${badgeText}</span>
                 ${escapeHtml(item.q)}
               </p>
               <details class="thinking-hint">
@@ -315,7 +316,6 @@
         const activeTab = state.moduleTabs[mod.id] || (state.activeTool !== "ALL" ? "cases" : "all");
         const preList = mod.preThinking || [];
         const postList = mod.postThinking || [];
-        const transferList = mod.transferExperiments || [];
 
         const litHtml =
           matchedLit.length > 0
@@ -355,7 +355,6 @@
         const showPre = (activeTab === "all" || activeTab === "pre") && state.activeTool === "ALL";
         const showCases = activeTab === "all" || activeTab === "cases";
         const showPost = (activeTab === "all" || activeTab === "post") && state.activeTool === "ALL";
-        const showTransfer = (activeTab === "all" || activeTab === "transfer") && state.activeTool === "ALL";
         const showLit = (activeTab === "all" || activeTab === "lit") && state.activeTool === "ALL";
 
         return `
@@ -378,7 +377,6 @@
                 <button type="button" class="mod-tab-btn js-mod-tab ${activeTab === "pre" ? "active" : ""}" data-tab="pre">课前思考</button>
                 <button type="button" class="mod-tab-btn js-mod-tab ${activeTab === "cases" ? "active" : ""}" data-tab="cases">案例库 (${matchedExp.length})</button>
                 <button type="button" class="mod-tab-btn js-mod-tab ${activeTab === "post" ? "active" : ""}" data-tab="post">课后思考</button>
-                <button type="button" class="mod-tab-btn js-mod-tab ${activeTab === "transfer" ? "active" : ""}" data-tab="transfer">迁移实验 (${transferList.length})</button>
                 <button type="button" class="mod-tab-btn js-mod-tab ${activeTab === "lit" ? "active" : ""}" data-tab="lit">文献集 (${matchedLit.length})</button>
               </div>
             </div>
@@ -412,17 +410,6 @@
                       <h3>课后思考 <span class="sub-count">(${postList.length})</span></h3>
                     </div>
                     ${renderThinkingSection(postList, "post", mod.id)}
-                  </div>`
-                : ""
-            }
-
-            ${
-              showTransfer
-                ? `<div class="sub-block">
-                    <div class="sub-heading">
-                      <h3>迁移实验 <span class="sub-count">(${transferList.length})</span></h3>
-                    </div>
-                    ${renderThinkingSection(transferList, "transfer", mod.id)}
                   </div>`
                 : ""
             }

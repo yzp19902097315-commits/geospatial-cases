@@ -474,6 +474,15 @@ body {
   background: #fffdf7;
 }
 
+.thinking-card.transfer-full {
+  grid-column: 1 / -1;
+}
+
+.thinking-q-num.transfer-num {
+  background: #fef3c7;
+  color: #b45309;
+}
+
 .thinking-q {
   margin: 0;
   font-size: 0.88rem;
